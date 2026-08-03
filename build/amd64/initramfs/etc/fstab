@@ -1,0 +1,11 @@
+# https://www.linuxfromscratch.org/lfs/view/10.0/chapter10/fstab.html
+# file system  mount-point  type     options                dump   fsck order
+
+# sysfs          /sys         sysfs    nosuid,noexec,nodev    0      0
+# proc           /proc        proc     nosuid,noexec,nodev    0      0
+# devtmpfs       /dev         devtmpfs nosuid,mode=0755       0      0
+# tmpfs          /run         tmpfs    nosuid,nodev,mode=755  0      0
+# devpts         /dev/pts     devpts   nosuid,gid=5,mode=620  0      0
+
+# /dev/sda2      /            ext4     defaults               0      1
+# /dev/sda1      /boot/efi    vfat     umask=0077             0      1

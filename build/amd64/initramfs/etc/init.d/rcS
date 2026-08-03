@@ -1,0 +1,32 @@
+#!/bin/sh
+
+mount -t sysfs    sysfs     -o nosuid,noexec,nodev    /sys
+mount -t proc     proc      -o nosuid,noexec,nodev    /proc
+mount -t devtmpfs devtmpfs  -o nosuid,mode=0755       /dev
+mount -t tmpfs    tmpfs     -o nosuid,nodev,mode=755  /run
+mkdir -p /dev/pts
+mount -t devpts   devpts    -o nosuid,gid=5,mode=620  /dev/pts
+
+mount -a
+mdev -s
+
+hostname OPUIX
+ip link set lo up
+ifup eth0
+echo 5 > /proc/sys/kernel/printk
+syslogd
+
+cat <<!
+
+Boot took $(cut -d' ' -f1 /proc/uptime) seconds
+
+   ____  ____  _   _ ___ __  __
+  / __ \|  _ \| | | |_ _\ \/ /
+ | |  | | |_) | | | || | \  /
+ | |  | |  __/| |_| || | /  \
+ | |__| | |    \___/|_|/_/\_\
+  \____/|_|
+
+Welcome to OPUIX
+
+!
